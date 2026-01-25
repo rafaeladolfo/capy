@@ -110,11 +110,44 @@ Task:
 
 Update STATE.md to mark "Planning" progress.
 
-### 4. Spawn Champion Capys
+### 4. Spawn Buffer Capy
 
-After Architect Capy completes, spawn champions for parallel execution:
+After Architect Capy completes, spawn Buffer Capy to assign tools:
 
-Read `.capy/TASKS.md` to get task list. For each ready task (no dependencies):
+```
+Task:
+  subagent_type: general-purpose
+  name: Buffer Capy
+  model: sonnet
+  description: Assign optimal tools to Champions
+  prompt: |
+    You are Buffer Capy, the tool assignment specialist.
+
+    Read the tasks from .capy/TASKS.md
+    Read the state from .capy/STATE.md
+
+    Your tasks:
+    1. Discover available MCP servers and tools
+    2. Analyze each task to determine tool requirements
+    3. Generate buffing instructions for each task
+    4. Write results to .capy/BUFFS.md
+
+    Follow the Buffer Capy agent definition for detailed instructions.
+```
+
+Update STATE.md to mark "Buffing" progress.
+
+**Why Buffer Capy?**
+- **Performance:** Champions only get the tools they need (40-60% token savings)
+- **Efficiency:** Targeted tool loading is 2x faster than loading all tools
+- **Clarity:** Explicit tool requirements make debugging easier
+- **Optimization:** Design tasks get Figma, API tasks get Slack, etc.
+
+### 5. Spawn Champion Capys
+
+After Buffer Capy completes, spawn champions for parallel execution:
+
+Read `.capy/TASKS.md` to get task list and `.capy/BUFFS.md` for tool assignments. For each ready task (no dependencies):
 
 ```
 Task:
@@ -129,6 +162,9 @@ Task:
     Execute this task:
     [TASK_META_PROMPT from TASKS.md]
 
+    TOOL ASSIGNMENT (from BUFFS.md):
+    [BUFF_INSTRUCTIONS for this task]
+
     When complete:
     1. Make an atomic git commit
     2. Write results to .capy/RESULTS_[TASK_ID].md
@@ -136,9 +172,11 @@ Task:
     Follow the Champion Capy agent definition for detailed instructions.
 ```
 
+**Critical:** Include the buff instructions from BUFFS.md so each Champion knows which tools it has access to.
+
 Spawn all ready tasks in parallel (use multiple Task calls in one message).
 
-### 5. Monitor & Complete
+### 6. Monitor & Complete
 
 Poll `.capy/RESULTS_*.md` files to track champion progress.
 

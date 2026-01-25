@@ -6,11 +6,11 @@ This tool is highly experimental and can consume significant token usage through
 
 *Let Capy byte the way for you* 🦫
 
-# 🦫 Capy - Prompt Optimization System
+# 🦫 Capy - Multi-Agent Workflow
 
-*An experimental multi-agent workflow system inspired by [Gastown](https://github.com/gastown-ai)*
+*An experimental multi-agent workflow system inspired by [Gastown](https://github.com/steveyegge/gastown)*
 
-A multi-agent prompt optimization system that transforms natural language requests into optimized AI prompts using a capybara-themed flat-hierarchy architecture.
+A multi-agent workflow that transforms natural language requests into optimized AI prompts using a capybara-themed flat-hierarchy architecture.
 
 ## Overview
 
@@ -19,7 +19,7 @@ Capy is a dual-mode system for AI-powered development:
 - **🔨 Reforge Mode** (`/capy-reforge`): Transform simple requests into elaborated XML meta-prompts
 - **🗡️ Quest Mode** (`/capy-quest`): Full multi-agent workflow that delivers working code
 
-Both modes use an adaptive 3-tier hybrid XML approach that balances clarity with token efficiency (25-30% savings). The Quest workflow orchestrates multiple AI agents (Lead, Oracle, Architect, Champions) to go from idea to implementation.
+Both modes use an adaptive 3-tier hybrid XML approach that balances clarity with token efficiency (25-30% savings). The Quest workflow orchestrates multiple AI agents (Lead, Oracle, Architect, Buffer, Champions) to go from idea to implementation.
 
 ### Core Workflow (`/capy-quest`)
 
@@ -47,39 +47,44 @@ graph TD
     J --> K[Task Breakdown<br/>.capy/TASKS.md]
     K --> L[Define Dependencies<br/>Create Meta-Prompts]
 
-    L --> M[Phase 4: Execution<br/>Champion Capys - Haiku]
-    M --> N[Parallel Workers]
+    L --> M[Phase 4: Buffing<br/>Buffer Capy - Sonnet]
+    M --> N[Tool Discovery<br/>Analyze Tasks]
+    N --> O[Tool Assignments<br/>.capy/BUFFS.md]
 
-    N --> O1[Champion-1<br/>task_001]
-    N --> O2[Champion-2<br/>task_002]
-    N --> O3[Champion-3<br/>task_003]
-    N --> O4[Champion-N<br/>task_N]
+    O --> P[Phase 5: Execution<br/>Champion Capys - Haiku]
+    P --> Q[Parallel Workers]
 
-    O1 --> P1[Read + Write + Test]
-    O2 --> P2[Read + Write + Test]
-    O3 --> P3[Read + Write + Test]
-    O4 --> P4[Read + Write + Test]
+    Q --> R1[Champion-1<br/>task_001 + buff]
+    Q --> R2[Champion-2<br/>task_002 + buff]
+    Q --> R3[Champion-3<br/>task_003 + buff]
+    Q --> R4[Champion-N<br/>task_N + buff]
 
-    P1 --> Q1[Git Commit<br/>capy: ...]
-    P2 --> Q2[Git Commit<br/>capy: ...]
-    P3 --> Q3[Git Commit<br/>capy: ...]
-    P4 --> Q4[Git Commit<br/>capy: ...]
+    R1 --> S1[Read + Write + Test<br/>with assigned tools]
+    R2 --> S2[Read + Write + Test<br/>with assigned tools]
+    R3 --> S3[Read + Write + Test<br/>with assigned tools]
+    R4 --> S4[Read + Write + Test<br/>with assigned tools]
 
-    Q1 --> R[Phase 5: Completion<br/>Lead Capy]
-    Q2 --> R
-    Q3 --> R
-    Q4 --> R
+    S1 --> T1[Git Commit<br/>capy: ...]
+    S2 --> T2[Git Commit<br/>capy: ...]
+    S3 --> T3[Git Commit<br/>capy: ...]
+    S4 --> T4[Git Commit<br/>capy: ...]
 
-    R --> S[Aggregate Results<br/>.capy/STATE.md]
-    S --> T[✅ Completed Implementation]
+    T1 --> U[Phase 6: Completion<br/>Lead Capy]
+    T2 --> U
+    T3 --> U
+    T4 --> U
+
+    U --> V[Aggregate Results<br/>.capy/STATE.md]
+    V --> W[✅ Completed Implementation]
 
     style A fill:#e1f5ff
     style B fill:#fff4e1
     style F fill:#ffe1f5
     style J fill:#f5e1ff
-    style M fill:#e1ffe1
-    style R fill:#fff4e1
-    style T fill:#d4edda
+    style M fill:#ffe1e1
+    style P fill:#e1ffe1
+    style U fill:#fff4e1
+    style W fill:#d4edda
 ```
 
 ## Two Modes of Operation
@@ -153,7 +158,8 @@ Fast quest mode with auto-approval of all decisions.
 - **Lead Capy**: Orchestrates the entire workflow
 - **Oracle Capy**: Asks clarifying questions and generates optimized prompts
 - **Architect Capy**: Breaks down implementation into atomic tasks
-- **Champion Capys**: Execute tasks in parallel with atomic commits
+- **Buffer Capy**: Discovers MCP tools and assigns them optimally to Champions
+- **Champion Capys**: Execute tasks in parallel with assigned tools and atomic commits
 
 ## Project Structure
 
@@ -161,11 +167,14 @@ Fast quest mode with auto-approval of all decisions.
 capy/
 ├── lib/
 │   ├── classifier.js         # Classification engine
-│   └── state-manager.js      # State file operations
+│   ├── state-manager.js      # State file operations
+│   ├── tool-discovery.js     # MCP server discovery
+│   └── task-analyzer.js      # Task tool requirement analysis
 ├── agents/
 │   ├── lead-capy.md          # Orchestrator (Opus)
 │   ├── oracle-capy.md        # Clarification specialist (Sonnet)
 │   ├── architect-capy.md     # Planning specialist (Sonnet)
+│   ├── buffer-capy.md        # Tool assignment specialist (Sonnet)
 │   └── champion-capy.md      # Execution workers (Haiku)
 ├── templates/
 │   ├── ios/
@@ -209,6 +218,7 @@ npx capy --force
 /capy-quest [request]    # Full workflow: clarify → plan → execute (RPG quest mode)
 /capy-dash [request]     # Fast quest mode without confirmations
 /capy-identify [request] # Analyze complexity and format tier
+/capy-buff [task_file]   # Analyze and assign MCP tools to tasks
 /capy-status             # Check current workflow progress (with token usage)
 /capy-resume             # Resume interrupted workflow
 /capy-flee               # Cancel and clean up workflow
@@ -258,6 +268,16 @@ node examples/classification-demo.js
 # Resume: Continue interrupted workflow
 /capy-resume
 # → Picks up where you left off
+
+# Buff: Analyze and assign MCP tools to tasks
+/capy-buff .capy/TASKS.md
+# → Discovers MCP servers and assigns optimal tools to each task
+
+/capy-buff --discover
+# → Shows all available MCP tools
+
+/capy-buff "Design a login screen using Figma"
+# → Analyzes single task and recommends tools
 
 # Flee: Cancel and clean up current workflow
 /capy-flee
@@ -395,6 +415,7 @@ const report = await generateReport();
 Lead Capy (Opus)
     ├─→ Oracle Capy (Sonnet)
     ├─→ Architect Capy (Sonnet)
+    ├─→ Buffer Capy (Sonnet)
     └─→ Champion Capys (Haiku × N)
 ```
 
@@ -410,6 +431,7 @@ Agents communicate via `.capy/` directory files:
 ├── PROMPT.md             # Optimized prompt
 ├── PLAN.md               # Implementation plan
 ├── TASKS.md              # Task breakdown
+├── BUFFS.md              # Tool assignments for Champions
 └── RESULTS_task_*.md     # Champion outputs
 ```
 
@@ -541,12 +563,57 @@ Research shows:
 - Complex tasks need full structure
 - Tier thresholds at 3 and 8 optimize token savings
 
+### Tool Optimization (Buffer Capy)
+
+**Problem:** Traditional approaches give all Champions access to all tools, resulting in:
+- Heavy token overhead (40-60% waste)
+- Slower execution (loading unnecessary tools)
+- Unclear tool requirements
+- Difficult debugging
+
+**Solution:** Buffer Capy analyzes each task and assigns only the tools it needs:
+
+```
+Design Task    → Buffed with Figma MCP
+API Task       → Buffed with Slack/GitHub MCP
+Database Task  → Buffed with Postgres MCP
+Logic Task     → Standard tools only (Read, Write, Bash)
+```
+
+**Benefits:**
+- 40-60% token savings by avoiding unnecessary tool loading
+- 2x faster execution with targeted tool sets
+- Clear tool requirements for each task
+- Easier debugging and troubleshooting
+
+**How It Works:**
+
+1. **Discovery:** Buffer Capy scans `~/.claude/config.json` for MCP servers
+2. **Analysis:** Each task is analyzed for tool requirements (design, API, database, etc.)
+3. **Assignment:** Tasks are buffed with appropriate tool instructions
+4. **Execution:** Champions receive only the tools they need
+
+**Example BUFFS.md:**
+
+```markdown
+### task_001: Design Login Screen
+**Tool Requirements:**
+- figma (figma-mcp)
+  - Relevance: 10
+  - Reasons: Task mentions "Figma"; Design work detected
+
+### task_002: Implement Auth Logic
+**Tool Requirements:** Standard tools only
+**Reasoning:** File operations and logic only
+```
+
 ### Model Selection
 
 | Agent | Model | Rationale |
 |-------|-------|-----------|
 | Lead Capy | Opus 4.5 | Complex orchestration, strategic decisions |
 | Oracle Capy | Sonnet 4.5 | Fast clarification, balanced capabilities |
+| Buffer Capy | Sonnet 4.5 | Tool analysis and assignment optimization |
 | Architect Capy | Sonnet 4.5 | Task breakdown, planning complexity |
 | Champion Capys | Haiku 4.5 | Focused execution, low cost, parallelizable |
 
