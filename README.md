@@ -644,4 +644,4 @@ MIT
 
 ---
 
-Built with 🦫 by the Capy team
+Built with ☕ + 🎼 
