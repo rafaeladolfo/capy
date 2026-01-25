@@ -1,0 +1,267 @@
+<prompt>
+  <context>
+    <task_type>Architecture</task_type>
+    <platform>{{PLATFORM}}</platform>
+    <scope>{{SCOPE}}</scope>
+    <timeline>{{TIMELINE}}</timeline>
+  </context>
+
+  <request>
+    {{REQUEST}}
+  </request>
+
+  <current_architecture>
+    <overview>{{CURRENT_OVERVIEW}}</overview>
+
+    <components>
+      {{#CURRENT_COMPONENTS}}
+      <component>
+        <name>{{name}}</name>
+        <type>{{type}}</type>
+        <responsibilities>
+          {{#responsibilities}}
+          <responsibility>{{.}}</responsibility>
+          {{/responsibilities}}
+        </responsibilities>
+        <issues>
+          {{#issues}}
+          <issue severity="{{severity}}">{{description}}</issue>
+          {{/issues}}
+        </issues>
+      </component>
+      {{/CURRENT_COMPONENTS}}
+    </components>
+
+    <pain_points>
+      {{#PAIN_POINTS}}
+      <pain_point>
+        <description>{{description}}</description>
+        <impact>{{impact}}</impact>
+      </pain_point>
+      {{/PAIN_POINTS}}
+    </pain_points>
+  </current_architecture>
+
+  <target_architecture>
+    <overview>{{TARGET_OVERVIEW}}</overview>
+    <pattern>{{ARCHITECTURE_PATTERN}}</pattern>
+
+    <principles>
+      {{#PRINCIPLES}}
+      <principle>
+        <name>{{name}}</name>
+        <description>{{description}}</description>
+        <rationale>{{rationale}}</rationale>
+      </principle>
+      {{/PRINCIPLES}}
+    </principles>
+
+    <layers>
+      {{#LAYERS}}
+      <layer name="{{name}}" level="{{level}}">
+        <purpose>{{purpose}}</purpose>
+        <components>
+          {{#components}}
+          <component>
+            <name>{{name}}</name>
+            <type>{{type}}</type>
+            <responsibilities>
+              {{#responsibilities}}
+              <responsibility>{{.}}</responsibility>
+              {{/responsibilities}}
+            </responsibilities>
+            <interfaces>
+              {{#interfaces}}
+              <interface>{{.}}</interface>
+              {{/interfaces}}
+            </interfaces>
+          </component>
+          {{/components}}
+        </components>
+        <dependencies>
+          {{#dependencies}}
+          <depends_on>{{.}}</depends_on>
+          {{/dependencies}}
+        </dependencies>
+      </layer>
+      {{/LAYERS}}
+    </layers>
+
+    <data_flow>
+      {{#DATA_FLOW}}
+      <flow>
+        <from>{{from}}</from>
+        <to>{{to}}</to>
+        <data_type>{{data_type}}</data_type>
+        <protocol>{{protocol}}</protocol>
+      </flow>
+      {{/DATA_FLOW}}
+    </data_flow>
+
+    <cross_cutting_concerns>
+      {{#CROSS_CUTTING}}
+      <concern>
+        <name>{{name}}</name>
+        <implementation>{{implementation}}</implementation>
+        <affected_layers>{{affected_layers}}</affected_layers>
+      </concern>
+      {{/CROSS_CUTTING}}
+    </cross_cutting_concerns>
+  </target_architecture>
+
+  <migration_plan>
+    <strategy>{{MIGRATION_STRATEGY}}</strategy>
+
+    <phases>
+      {{#MIGRATION_PHASES}}
+      <phase number="{{number}}" duration="{{duration}}">
+        <title>{{title}}</title>
+        <objectives>
+          {{#objectives}}
+          <objective>{{.}}</objective>
+          {{/objectives}}
+        </objectives>
+
+        <deliverables>
+          {{#deliverables}}
+          <deliverable>
+            <name>{{name}}</name>
+            <description>{{description}}</description>
+            <acceptance_criteria>
+              {{#acceptance_criteria}}
+              <criterion>{{.}}</criterion>
+              {{/acceptance_criteria}}
+            </acceptance_criteria>
+          </deliverable>
+          {{/deliverables}}
+        </deliverables>
+
+        <risks>
+          {{#risks}}
+          <risk severity="{{severity}}">
+            <description>{{description}}</description>
+            <mitigation>{{mitigation}}</mitigation>
+          </risk>
+          {{/risks}}
+        </risks>
+      </phase>
+      {{/MIGRATION_PHASES}}
+    </phases>
+
+    <parallel_work>
+      {{#PARALLEL_STREAMS}}
+      <work_stream>
+        <name>{{name}}</name>
+        <team>{{team}}</team>
+        <tasks>
+          {{#tasks}}
+          <task>{{.}}</task>
+          {{/tasks}}
+        </tasks>
+      </work_stream>
+      {{/PARALLEL_STREAMS}}
+    </parallel_work>
+  </migration_plan>
+
+  <technical_decisions>
+    {{#TECHNICAL_DECISIONS}}
+    <decision>
+      <question>{{question}}</question>
+      <options>
+        {{#options}}
+        <option>
+          <name>{{name}}</name>
+          <pros>
+            {{#pros}}
+            <pro>{{.}}</pro>
+            {{/pros}}
+          </pros>
+          <cons>
+            {{#cons}}
+            <con>{{.}}</con>
+            {{/cons}}
+          </cons>
+        </option>
+        {{/options}}
+      </options>
+      <recommendation>{{recommendation}}</recommendation>
+      <rationale>{{rationale}}</rationale>
+    </decision>
+    {{/TECHNICAL_DECISIONS}}
+  </technical_decisions>
+
+  <quality_attributes>
+    {{#QUALITY_ATTRIBUTES}}
+    <attribute>
+      <name>{{name}}</name>
+      <current_level>{{current_level}}</current_level>
+      <target_level>{{target_level}}</target_level>
+      <how_to_achieve>{{how_to_achieve}}</how_to_achieve>
+      <measurement>{{measurement}}</measurement>
+    </attribute>
+    {{/QUALITY_ATTRIBUTES}}
+  </quality_attributes>
+
+  <testing_strategy>
+    <unit_tests>
+      {{#UNIT_TEST_STRATEGY}}
+      <strategy>{{.}}</strategy>
+      {{/UNIT_TEST_STRATEGY}}
+    </unit_tests>
+
+    <integration_tests>
+      {{#INTEGRATION_TEST_STRATEGY}}
+      <strategy>{{.}}</strategy>
+      {{/INTEGRATION_TEST_STRATEGY}}
+    </integration_tests>
+
+    <system_tests>
+      {{#SYSTEM_TEST_STRATEGY}}
+      <strategy>{{.}}</strategy>
+      {{/SYSTEM_TEST_STRATEGY}}
+    </system_tests>
+
+    <coverage_targets>
+      <unit>{{UNIT_COVERAGE_TARGET}}</unit>
+      <integration>{{INTEGRATION_COVERAGE_TARGET}}</integration>
+      <system>{{SYSTEM_COVERAGE_TARGET}}</system>
+    </coverage_targets>
+  </testing_strategy>
+
+  <documentation_requirements>
+    {{#DOCUMENTATION}}
+    <document>
+      <type>{{type}}</type>
+      <audience>{{audience}}</audience>
+      <contents>
+        {{#contents}}
+        <section>{{.}}</section>
+        {{/contents}}
+      </contents>
+    </document>
+    {{/DOCUMENTATION}}
+  </documentation_requirements>
+
+  <success_criteria>
+    {{#SUCCESS_CRITERIA}}
+    <criterion priority="{{priority}}">
+      <description>{{description}}</description>
+      <measurement>{{measurement}}</measurement>
+      <target_value>{{target_value}}</target_value>
+    </criterion>
+    {{/SUCCESS_CRITERIA}}
+  </success_criteria>
+
+  <constraints>
+    {{#CONSTRAINTS}}
+    <constraint type="{{type}}">
+      <description>{{description}}</description>
+      <impact>{{impact}}</impact>
+    </constraint>
+    {{/CONSTRAINTS}}
+  </constraints>
+
+  <additional_notes>
+    {{ADDITIONAL_NOTES}}
+  </additional_notes>
+</prompt>

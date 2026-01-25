@@ -1,0 +1,46 @@
+{
+  "name": "capy",
+  "version": "0.1.0",
+  "description": "Prompt optimization system with multi-agent capybara-themed architecture for Claude Code",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "capy": "./bin/install.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "agents/",
+    "templates/",
+    "commands/",
+    "examples/",
+    "README.md",
+    "QUICK_START.md"
+  ],
+  "scripts": {
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "npm run test:classifier && npm run test:format-selector && npm run test:template-renderer && npm run test:agent-spawner && npm run test:git-manager && npm run test:config-manager && npm run test:token-tracker",
+    "test:integration": "node tests/integration/workflow.test.js",
+    "test:classifier": "node tests/unit/classifier.test.js",
+    "test:format-selector": "node tests/unit/format-selector.test.js",
+    "test:template-renderer": "node tests/unit/template-renderer.test.js",
+    "test:agent-spawner": "node tests/unit/agent-spawner.test.js",
+    "test:git-manager": "node tests/unit/git-manager.test.js",
+    "test:config-manager": "node tests/unit/config-manager.test.js",
+    "test:token-tracker": "node tests/unit/token-tracker.test.js",
+    "test:all": "npm run test",
+    "benchmark:tokens": "node tests/benchmark/tokens.js"
+  },
+  "keywords": [
+    "claude",
+    "prompt",
+    "optimization",
+    "ai",
+    "agents"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

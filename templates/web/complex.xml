@@ -1,0 +1,150 @@
+<prompt>
+  <context>
+    <platform>Web</platform>
+    <framework>{{FRAMEWORK}}</framework>
+    <browser_support>{{BROWSER_SUPPORT}}</browser_support>
+  </context>
+
+  <request>
+    {{REQUEST}}
+  </request>
+
+  <requirements>
+    {{#REQUIREMENTS}}
+    <requirement priority="{{priority}}">{{description}}</requirement>
+    {{/REQUIREMENTS}}
+  </requirements>
+
+  <constraints>
+    {{#CONSTRAINTS}}
+    <constraint type="{{type}}">{{description}}</constraint>
+    {{/CONSTRAINTS}}
+  </constraints>
+
+  <architecture>
+    <pattern>{{ARCHITECTURE_PATTERN}}</pattern>
+    <components>
+      {{#COMPONENTS}}
+      <component>
+        <name>{{name}}</name>
+        <type>{{type}}</type>
+        <responsibilities>
+          {{#responsibilities}}
+          <responsibility>{{.}}</responsibility>
+          {{/responsibilities}}
+        </responsibilities>
+        <dependencies>
+          {{#dependencies}}
+          <dependency>{{.}}</dependency>
+          {{/dependencies}}
+        </dependencies>
+      </component>
+      {{/COMPONENTS}}
+    </components>
+  </architecture>
+
+  <implementation>
+    <phases>
+      {{#PHASES}}
+      <phase number="{{number}}">
+        <title>{{title}}</title>
+        <tasks>
+          {{#tasks}}
+          <task>
+            <description>{{description}}</description>
+            <files>
+              {{#files}}
+              <file>{{.}}</file>
+              {{/files}}
+            </files>
+            <dependencies>
+              {{#dependencies}}
+              <dependency>{{.}}</dependency>
+              {{/dependencies}}
+            </dependencies>
+          </task>
+          {{/tasks}}
+        </tasks>
+      </phase>
+      {{/PHASES}}
+    </phases>
+  </implementation>
+
+  <technical_specifications>
+    <components>
+      {{#COMPONENT_SPECS}}
+      <component>
+        <name>{{name}}</name>
+        <type>{{type}}</type>
+        <props>
+          {{#props}}
+          <prop name="{{name}}" type="{{type}}" required="{{required}}"/>
+          {{/props}}
+        </props>
+        <state>
+          {{#state}}
+          <state_var name="{{name}}" type="{{type}}"/>
+          {{/state}}
+        </state>
+      </component>
+      {{/COMPONENT_SPECS}}
+    </components>
+
+    <api_integration>
+      {{#API_ENDPOINTS}}
+      <endpoint>
+        <method>{{method}}</method>
+        <path>{{path}}</path>
+        <purpose>{{purpose}}</purpose>
+        <response_type>{{response_type}}</response_type>
+      </endpoint>
+      {{/API_ENDPOINTS}}
+    </api_integration>
+
+    <dependencies>
+      {{#DEPENDENCIES}}
+      <dependency>
+        <name>{{name}}</name>
+        <version>{{version}}</version>
+        <purpose>{{purpose}}</purpose>
+      </dependency>
+      {{/DEPENDENCIES}}
+    </dependencies>
+  </technical_specifications>
+
+  <testing>
+    <unit_tests>
+      {{#UNIT_TESTS}}
+      <test_suite target="{{target}}">
+        {{#tests}}
+        <test>{{.}}</test>
+        {{/tests}}
+      </test_suite>
+      {{/UNIT_TESTS}}
+    </unit_tests>
+
+    <integration_tests>
+      {{#INTEGRATION_TESTS}}
+      <test_scenario>{{.}}</test_scenario>
+      {{/INTEGRATION_TESTS}}
+    </integration_tests>
+
+    <e2e_tests>
+      {{#E2E_TESTS}}
+      <test_flow>{{.}}</test_flow>
+      {{/E2E_TESTS}}
+    </e2e_tests>
+
+    <coverage_target>{{COVERAGE_TARGET}}</coverage_target>
+  </testing>
+
+  <success_criteria>
+    {{#SUCCESS_CRITERIA}}
+    <criterion>{{.}}</criterion>
+    {{/SUCCESS_CRITERIA}}
+  </success_criteria>
+
+  <additional_notes>
+    {{ADDITIONAL_NOTES}}
+  </additional_notes>
+</prompt>

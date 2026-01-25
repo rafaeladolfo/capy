@@ -1,0 +1,155 @@
+<prompt>
+  <context>
+    <task_type>Refactor</task_type>
+    <platform>{{PLATFORM}}</platform>
+    <codebase_size>{{CODEBASE_SIZE}}</codebase_size>
+  </context>
+
+  <request>
+    {{REQUEST}}
+  </request>
+
+  <current_state>
+    <problems>
+      {{#PROBLEMS}}
+      <problem severity="{{severity}}">{{description}}</problem>
+      {{/PROBLEMS}}
+    </problems>
+
+    <technical_debt>
+      {{#TECHNICAL_DEBT}}
+      <debt_item>{{.}}</debt_item>
+      {{/TECHNICAL_DEBT}}
+    </technical_debt>
+
+    <affected_areas>
+      {{#AFFECTED_AREAS}}
+      <area>
+        <name>{{name}}</name>
+        <files>
+          {{#files}}
+          <file>{{.}}</file>
+          {{/files}}
+        </files>
+      </area>
+      {{/AFFECTED_AREAS}}
+    </affected_areas>
+  </current_state>
+
+  <goals>
+    {{#GOALS}}
+    <goal priority="{{priority}}">
+      <objective>{{objective}}</objective>
+      <success_metric>{{success_metric}}</success_metric>
+    </goal>
+    {{/GOALS}}
+  </goals>
+
+  <constraints>
+    {{#CONSTRAINTS}}
+    <constraint type="{{type}}">
+      <description>{{description}}</description>
+      <rationale>{{rationale}}</rationale>
+    </constraint>
+    {{/CONSTRAINTS}}
+  </constraints>
+
+  <target_architecture>
+    <pattern>{{TARGET_PATTERN}}</pattern>
+    <structure>
+      {{#TARGET_STRUCTURE}}
+      <module>
+        <name>{{name}}</name>
+        <purpose>{{purpose}}</purpose>
+        <dependencies>
+          {{#dependencies}}
+          <dependency>{{.}}</dependency>
+          {{/dependencies}}
+        </dependencies>
+      </module>
+      {{/TARGET_STRUCTURE}}
+    </structure>
+  </target_architecture>
+
+  <migration_strategy>
+    <approach>{{MIGRATION_APPROACH}}</approach>
+
+    <phases>
+      {{#MIGRATION_PHASES}}
+      <phase number="{{number}}">
+        <title>{{title}}</title>
+        <goal>{{goal}}</goal>
+        <steps>
+          {{#steps}}
+          <step>
+            <action>{{action}}</action>
+            <files_affected>{{files_affected}}</files_affected>
+            <risk_level>{{risk_level}}</risk_level>
+          </step>
+          {{/steps}}
+        </steps>
+        <verification>
+          {{#verification}}
+          <check>{{.}}</check>
+          {{/verification}}
+        </verification>
+      </phase>
+      {{/MIGRATION_PHASES}}
+    </phases>
+
+    <rollback_plan>
+      {{#ROLLBACK_STEPS}}
+      <rollback_step>{{.}}</rollback_step>
+      {{/ROLLBACK_STEPS}}
+    </rollback_plan>
+  </migration_strategy>
+
+  <breaking_changes>
+    {{#BREAKING_CHANGES}}
+    <change>
+      <description>{{description}}</description>
+      <impact>{{impact}}</impact>
+      <mitigation>{{mitigation}}</mitigation>
+    </change>
+    {{/BREAKING_CHANGES}}
+  </breaking_changes>
+
+  <testing_strategy>
+    <before_refactor>
+      {{#BEFORE_TESTS}}
+      <test>{{.}}</test>
+      {{/BEFORE_TESTS}}
+    </before_refactor>
+
+    <during_refactor>
+      {{#DURING_TESTS}}
+      <test>{{.}}</test>
+      {{/DURING_TESTS}}
+    </during_refactor>
+
+    <after_refactor>
+      {{#AFTER_TESTS}}
+      <test>{{.}}</test>
+      {{/AFTER_TESTS}}
+    </after_refactor>
+
+    <regression_tests>
+      {{#REGRESSION_TESTS}}
+      <test>{{.}}</test>
+      {{/REGRESSION_TESTS}}
+    </regression_tests>
+  </testing_strategy>
+
+  <success_criteria>
+    {{#SUCCESS_CRITERIA}}
+    <criterion>
+      <description>{{description}}</description>
+      <measurement>{{measurement}}</measurement>
+    </criterion>
+    {{/SUCCESS_CRITERIA}}
+  </success_criteria>
+
+  <additional_notes>
+    {{ADDITIONAL_NOTES}}
+  </additional_notes>
+</prompt>

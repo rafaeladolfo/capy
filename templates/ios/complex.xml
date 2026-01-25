@@ -1,0 +1,142 @@
+<prompt>
+  <context>
+    <platform>iOS</platform>
+    <target_version>{{IOS_VERSION}}</target_version>
+    <language>Swift</language>
+    <ui_framework>{{UI_FRAMEWORK}}</ui_framework>
+  </context>
+
+  <request>
+    {{REQUEST}}
+  </request>
+
+  <requirements>
+    {{#REQUIREMENTS}}
+    <requirement priority="{{priority}}">{{description}}</requirement>
+    {{/REQUIREMENTS}}
+  </requirements>
+
+  <constraints>
+    {{#CONSTRAINTS}}
+    <constraint type="{{type}}">{{description}}</constraint>
+    {{/CONSTRAINTS}}
+  </constraints>
+
+  <architecture>
+    <pattern>{{ARCHITECTURE_PATTERN}}</pattern>
+    <components>
+      {{#COMPONENTS}}
+      <component>
+        <name>{{name}}</name>
+        <type>{{type}}</type>
+        <responsibilities>
+          {{#responsibilities}}
+          <responsibility>{{.}}</responsibility>
+          {{/responsibilities}}
+        </responsibilities>
+        <dependencies>
+          {{#dependencies}}
+          <dependency>{{.}}</dependency>
+          {{/dependencies}}
+        </dependencies>
+      </component>
+      {{/COMPONENTS}}
+    </components>
+  </architecture>
+
+  <implementation>
+    <phases>
+      {{#PHASES}}
+      <phase number="{{number}}">
+        <title>{{title}}</title>
+        <tasks>
+          {{#tasks}}
+          <task>
+            <description>{{description}}</description>
+            <files>
+              {{#files}}
+              <file>{{.}}</file>
+              {{/files}}
+            </files>
+            <dependencies>
+              {{#dependencies}}
+              <dependency>{{.}}</dependency>
+              {{/dependencies}}
+            </dependencies>
+          </task>
+          {{/tasks}}
+        </tasks>
+      </phase>
+      {{/PHASES}}
+    </phases>
+  </implementation>
+
+  <technical_specifications>
+    <data_models>
+      {{#DATA_MODELS}}
+      <model>
+        <name>{{name}}</name>
+        <properties>
+          {{#properties}}
+          <property name="{{name}}" type="{{type}}" optional="{{optional}}"/>
+          {{/properties}}
+        </properties>
+      </model>
+      {{/DATA_MODELS}}
+    </data_models>
+
+    <services>
+      {{#SERVICES}}
+      <service>
+        <name>{{name}}</name>
+        <purpose>{{purpose}}</purpose>
+        <methods>
+          {{#methods}}
+          <method name="{{name}}" returns="{{returns}}"/>
+          {{/methods}}
+        </methods>
+      </service>
+      {{/SERVICES}}
+    </services>
+
+    <dependencies>
+      {{#DEPENDENCIES}}
+      <dependency>
+        <name>{{name}}</name>
+        <version>{{version}}</version>
+        <purpose>{{purpose}}</purpose>
+      </dependency>
+      {{/DEPENDENCIES}}
+    </dependencies>
+  </technical_specifications>
+
+  <testing>
+    <unit_tests>
+      {{#UNIT_TESTS}}
+      <test_suite target="{{target}}">
+        {{#tests}}
+        <test>{{.}}</test>
+        {{/tests}}
+      </test_suite>
+      {{/UNIT_TESTS}}
+    </unit_tests>
+
+    <ui_tests>
+      {{#UI_TESTS}}
+      <test_scenario>{{.}}</test_scenario>
+      {{/UI_TESTS}}
+    </ui_tests>
+
+    <coverage_target>{{COVERAGE_TARGET}}</coverage_target>
+  </testing>
+
+  <success_criteria>
+    {{#SUCCESS_CRITERIA}}
+    <criterion>{{.}}</criterion>
+    {{/SUCCESS_CRITERIA}}
+  </success_criteria>
+
+  <additional_notes>
+    {{ADDITIONAL_NOTES}}
+  </additional_notes>
+</prompt>
