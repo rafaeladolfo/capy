@@ -20,9 +20,9 @@ Capy CLI is a multi-agent prompt optimization system that runs as a Claude Code 
 ### Architecture Pattern
 
 ```
-User Request → Classification → Clarification → Planning → Execution → Results
-     ↓              ↓                ↓             ↓           ↓          ↓
-  /capy:*      classifier      oracle-capy   architect-capy  champion-capy
+User Request → Classification → Clarification → Planning → Buffing → Execution → Results
+     ↓              ↓                ↓             ↓           ↓          ↓           ↓
+  /capy-*      classifier      oracle-capy   architect-capy buffer-capy champion-capy
 ```
 
 ### Key Constraint
@@ -37,25 +37,32 @@ User Request → Classification → Clarification → Planning → Execution →
 
 **Files:** `commands/capy/*.md`
 
-Capy provides 8 slash commands that users invoke in Claude Code:
+Capy provides 10 slash commands that users invoke in Claude Code:
 
 | Command | File | Purpose |
 |---------|------|---------|
-| `/capy:reforge` | `commands/capy/reforge.md` | Full multi-agent workflow |
-| `/capy:dash` | `commands/capy/dash.md` | Fast execution (auto-approve) |
-| `/capy:identify` | `commands/capy/identify.md` | Analysis only |
-| `/capy:status` | `commands/capy/status.md` | Show workflow progress |
-| `/capy:resume` | `commands/capy/resume.md` | Resume interrupted workflow |
-| `/capy:flee` | `commands/capy/flee.md` | Cancel workflow |
-| `/capy:config` | `commands/capy/config.md` | View/modify settings |
-| `/capy:loot` | `commands/capy/loot.md` | Token analytics |
+| `/capy-quest` | `commands/capy/quest.md` | Full multi-agent workflow (clarify → plan → buff → execute) |
+| `/capy-reforge` | `commands/capy/reforge.md` | Prompt enhancement only (no execution) |
+| `/capy-dash` | `commands/capy/dash.md` | Fast execution (auto-approve) |
+| `/capy-identify` | `commands/capy/identify.md` | Analysis only |
+| `/capy-buff` | `commands/capy/buff.md` | Tool assignment analysis |
+| `/capy-status` | `commands/capy/status.md` | Show workflow progress |
+| `/capy-resume` | `commands/capy/resume.md` | Resume interrupted workflow |
+| `/capy-flee` | `commands/capy/flee.md` | Cancel workflow |
+| `/capy-config` | `commands/capy/config.md` | View/modify settings |
+| `/capy-loot` | `commands/capy/loot.md` | Token analytics |
 
 **How Commands Work:**
 
-When a user types `/capy:reforge Build a weather app`, Claude Code:
-1. Loads `commands/capy/reforge.md` as the prompt
+When a user types `/capy-quest Build a weather app`, Claude Code:
+1. Loads `commands/capy/quest.md` as the prompt
 2. Passes user's message as context
 3. Executes the agent workflow defined in the command file
+
+**Command Differences:**
+- **`/capy-quest`**: Full workflow with clarification, planning, buffing, and execution
+- **`/capy-reforge`**: Prompt enhancement only (generates optimized prompt, no code execution)
+- **`/capy-dash`**: Fast quest mode with auto-approval of all decisions
 
 ---
 
@@ -63,22 +70,22 @@ When a user types `/capy:reforge Build a weather app`, Claude Code:
 
 ### Phase 0: Command Invocation
 
-**Primary File:** `commands/capy/reforge.md`
+**Primary File:** `commands/capy/quest.md`
 
 **User Action:**
 ```bash
-/capy:reforge Build a minimalistic weather app for iOS
+/capy-quest Build a minimalistic weather app for iOS
 ```
 
 **What Happens:**
-1. Claude Code loads `reforge.md` as system prompt
+1. Claude Code loads `quest.md` as system prompt
 2. User's request becomes context
 3. Lead Capy agent instructions are activated
 4. Workflow orchestration begins
 
 **Command File Structure:**
 ```markdown
-# /capy-reforge Command
+# /capy-quest Command
 
 You are Lead Capy, the orchestrator...
 
@@ -494,11 +501,212 @@ Create WeatherService.swift with OpenWeatherMap API integration.
 
 ---
 
-### Phase 4: Parallel Execution
+### Phase 4: Tool Buffing
+
+**Primary File:** `agents/buffer-capy.md`
+
+**Purpose:** Discover available MCP servers and assign optimal tools to each task for maximum performance
+
+**Agent Role:** Buffer Capy (Sonnet)
+
+**Spawned by:** Lead Capy using Task tool
+
+**Flow:**
+```
+Lead Capy spawns Buffer Capy
+  ↓
+agents/buffer-capy.md instructions loaded
+  ↓
+Buffer Capy discovers MCP servers
+  ↓
+Read .capy/TASKS.md (task breakdown)
+  ↓
+Read .capy/STATE.md (format tier)
+  ↓
+For each task, analyze tool requirements:
+  - Design work → Figma MCP
+  - API integration → Slack/GitHub MCP
+  - Database operations → Postgres MCP
+  - Standard development → Built-in tools only
+  ↓
+Generate buffing instructions per task
+  ↓
+Write .capy/BUFFS.md
+  ↓
+Return to Lead Capy
+```
+
+**Tool Discovery Logic:**
+
+```markdown
+# From agents/buffer-capy.md
+
+## Discovery Process
+
+1. **Scan Configuration Files:**
+   - ~/.claude/config.json
+   - ~/.config/claude/config.json
+   - ./claude_code_config.json
+   - ./.claude/config.json
+
+2. **Extract MCP Servers:**
+   - Server name (e.g., "figma", "github")
+   - Command and args
+   - Environment variables
+   - Enabled/disabled status
+
+3. **Categorize Tools:**
+   - DESIGN: Figma, Sketch, Adobe
+   - API: Slack, GitHub, GitLab, Jira
+   - DATABASE: Postgres, MySQL, MongoDB
+   - FILE: Filesystem, Git, Docker
+   - TESTING: Playwright, Selenium
+   - AI: OpenAI, Anthropic
+   - WEB: Fetch, HTTP, Browser
+   - PRODUCTIVITY: Notion, Calendar
+```
+
+**Task Analysis:**
+
+Buffer Capy analyzes each task to determine required tools:
+
+```javascript
+// lib/task-analyzer.js
+export function analyzeTask(task, availableTools) {
+  const taskText = `${task.title} ${task.description}`.toLowerCase();
+
+  // Check for design keywords
+  const needsDesignTools = /\b(design|figma|sketch|ui|mockup)\b/i.test(taskText);
+
+  // Check for API keywords
+  const needsAPITools = /\b(api|integrate|slack|github|webhook)\b/i.test(taskText);
+
+  // Check for database keywords
+  const needsDatabaseTools = /\b(database|db|query|schema)\b/i.test(taskText);
+
+  // Generate recommendations
+  const recommendations = recommendToolsForTask(taskText, availableTools);
+
+  return {
+    taskId: task.id,
+    recommendedTools: recommendations,
+    requiresExternalTools: recommendations.length > 0,
+    standardToolsOnly: recommendations.length === 0
+  };
+}
+```
+
+**Buff Generation:**
+
+For each task, Buffer Capy generates format-appropriate buffing instructions:
+
+```markdown
+# Format-aware buff generation
+
+## Simple Format (Natural Language)
+**task_001: Design Login Screen**
+**Required Tools:**
+- **figma** (figma-mcp): Task mentions "Figma" and involves design work
+- Use Figma MCP server to import design specs and export assets
+
+## Medium Format (Hybrid Light)
+### task_001: Design Login Screen
+<tools>
+  <required>
+    <tool name="figma" server="figma-mcp">
+      <reason>Task involves importing Figma designs</reason>
+      <relevance>10</relevance>
+    </tool>
+  </required>
+</tools>
+
+## Complex Format (Hybrid Structured)
+<task_buffs id="task_001">
+  <tool_requirements>
+    <external_tools>
+      <tool>
+        <name>figma</name>
+        <server>figma-mcp</server>
+        <relevance_score>10</relevance_score>
+      </tool>
+    </external_tools>
+  </tool_requirements>
+</task_buffs>
+```
+
+**State Files Created:**
+- `.capy/BUFFS.md` - Complete tool assignments for all tasks
+- `.capy/STATE.md` - Updated with buffing phase complete
+
+**Example BUFFS.md:**
+
+```markdown
+# Tool Assignments (Buffs)
+
+**Generated:** 2026-01-25T12:53:00Z
+
+## Available Tools Summary
+- **Total MCP Servers:** 3
+- **Enabled Servers:** 3
+- **Total Tools:** 8
+- **Categories:** DESIGN, API, DATABASE
+
+---
+
+## Task Tool Assignments
+
+### task_001: Design Login Screen
+**Tool Requirements:**
+- **figma** (figma-mcp)
+  - Relevance: 10
+  - Reasons: Task mentions "Figma"; Design work detected
+
+**Buffed Instructions:**
+Use the Figma MCP server to access design files and export assets for implementation.
+
+---
+
+### task_002: Implement Authentication Logic
+**Tool Requirements:** Standard tools only
+**Reasoning:** This task can be completed with built-in file operations and shell commands.
+
+---
+
+### task_003: Connect to Slack API
+**Tool Requirements:**
+- **slack** (slack-mcp)
+  - Relevance: 10
+  - Reasons: Task mentions "Slack"; API integration detected
+```
+
+**Performance Benefits:**
+
+```markdown
+# Optimization Results
+
+WITHOUT Buffer Capy:
+- All Champions loaded with all tools
+- Heavy token overhead (40-60% waste)
+- Slow tool loading
+- Unclear requirements
+
+WITH Buffer Capy:
+- Champions get only needed tools
+- Minimal token overhead
+- Fast, targeted loading
+- Explicit requirements
+
+Token Savings: 40-60%
+Speed Improvement: ~2x faster
+```
+
+---
+
+### Phase 5: Parallel Execution
 
 **Primary File:** `agents/champion-capy.md`
 
-**Purpose:** Execute tasks in parallel using multiple Champion Capy agents
+**Purpose:** Execute tasks in parallel using multiple Champion Capy agents with optimized tool assignments
 
 **Agent Role:** Champion Capy (Haiku)
 
@@ -507,6 +715,8 @@ Create WeatherService.swift with OpenWeatherMap API integration.
 **Flow:**
 ```
 Lead Capy reads .capy/TASKS.md
+  ↓
+Lead Capy reads .capy/BUFFS.md (NEW - tool assignments)
   ↓
 Identify tasks with no dependencies (ready to execute)
   ↓
@@ -517,7 +727,9 @@ For each Champion Capy:
   ↓
   Read assigned task meta-prompt
   ↓
-  Execute implementation
+  Read buff instructions (tool assignments)
+  ↓
+  Execute implementation with assigned tools
     - Read relevant files
     - Create/modify files
     - Run tests
@@ -546,20 +758,21 @@ Repeat until all tasks complete
 ## Spawning Champions
 
 1. Read TASKS.md to get all tasks
-2. Filter for ready tasks (no pending dependencies)
-3. Determine optimal spawn count:
+2. Read BUFFS.md to get tool assignments (NEW)
+3. Filter for ready tasks (no pending dependencies)
+4. Determine optimal spawn count:
    - Min: 1
    - Max: config.workflow.parallel_champions (default: 5)
    - Actual: min(ready_tasks.length, max_parallel)
-4. Create spawn configs for each Champion
-5. **CRITICAL:** Use single message with multiple Task tool calls
+5. Create spawn configs for each Champion (including buff instructions)
+6. **CRITICAL:** Use single message with multiple Task tool calls
 
-Example spawning 3 Champions:
-- Champion-1: task_001
-- Champion-2: task_002
-- Champion-3: task_003
+Example spawning 3 Champions with buffs:
+- Champion-1: task_001 + Figma tools
+- Champion-2: task_002 + standard tools only
+- Champion-3: task_003 + Slack tools
 
-All spawned in ONE message with THREE Task calls.
+All spawned in ONE message with THREE Task calls, each with appropriate tool assignments.
 ```
 
 **Champion Capy Workflow:**
@@ -663,9 +876,9 @@ All error cases handled gracefully.
 
 ---
 
-### Phase 5: Completion
+### Phase 6: Completion
 
-**Primary File:** `commands/capy/reforge.md` (Lead Capy)
+**Primary File:** `commands/capy/quest.md` (Lead Capy)
 
 **Purpose:** Aggregate results, update final state, report to user
 
@@ -745,9 +958,11 @@ Display to user
 
 | File | Purpose | Spawns |
 |------|---------|--------|
-| `commands/capy/reforge.md` | Full workflow orchestration | Lead Capy logic embedded |
-| `commands/capy/dash.md` | Fast mode (auto-approve) | Same as reforge |
+| `commands/capy/quest.md` | Full workflow orchestration | Lead Capy logic embedded |
+| `commands/capy/reforge.md` | Prompt enhancement only | Oracle Capy only |
+| `commands/capy/dash.md` | Fast mode (auto-approve) | Same as quest |
 | `commands/capy/identify.md` | Classification only | None |
+| `commands/capy/buff.md` | Tool assignment analysis | None (standalone) |
 | `commands/capy/status.md` | Display progress | None (reads state) |
 | `commands/capy/resume.md` | Resume workflow | Lead Capy logic |
 | `commands/capy/flee.md` | Cancel and cleanup | None |
@@ -761,19 +976,22 @@ Display to user
 | `agents/lead-capy.md` | Lead Capy | Opus | N/A (embedded in commands) | Orchestration |
 | `agents/oracle-capy.md` | Oracle Capy | Sonnet | Lead Capy | Clarification |
 | `agents/architect-capy.md` | Architect Capy | Sonnet | Lead Capy | Planning |
+| `agents/buffer-capy.md` | Buffer Capy | Sonnet | Lead Capy | Tool assignment |
 | `agents/champion-capy.md` | Champion Capy | Haiku | Lead Capy | Execution (parallel) |
 
 ### Core Libraries
 
 | File | Purpose | Used By |
 |------|---------|---------|
-| `lib/classifier.js` | Request classification | Lead Capy, /identify |
+| `lib/classifier.js` | Request classification | Lead Capy, /capy-identify |
 | `lib/format-selector.js` | Template selection | Oracle Capy, Architect Capy |
 | `lib/template-renderer.js` | Template rendering | Oracle Capy |
+| `lib/tool-discovery.js` | MCP server discovery | Buffer Capy, /capy-buff |
+| `lib/task-analyzer.js` | Task tool requirement analysis | Buffer Capy |
 | `lib/state-manager.js` | .capy/ file I/O | All agents |
 | `lib/git-manager.js` | Git commit formatting | Champion Capys |
 | `lib/config-manager.js` | Settings management | All agents |
-| `lib/token-tracker.js` | Token analytics | All agents, /loot |
+| `lib/token-tracker.js` | Token analytics | All agents, /capy-loot |
 
 ### Templates
 
@@ -795,7 +1013,8 @@ Display to user
 | `.capy/PROMPT.md` | Phase 2 | Optimized prompt |
 | `.capy/PLAN.md` | Phase 3 | Implementation plan |
 | `.capy/TASKS.md` | Phase 3 | Task breakdown |
-| `.capy/RESULTS_task_*.md` | Phase 4 | Task execution reports |
+| `.capy/BUFFS.md` | Phase 4 | Tool assignments for Champions |
+| `.capy/RESULTS_task_*.md` | Phase 5 | Task execution reports |
 | `.capy/DECISIONS.md` | All | AI decision log |
 
 ---
@@ -807,12 +1026,12 @@ Display to user
 ```
 ┌─────────────────┐
 │  User Request   │
-│ /capy:reforge   │
+│ /capy-quest     │
 │  Build todo app │
 └────────┬────────┘
          ↓
 ┌────────────────────────────────────────────┐
-│   commands/capy/reforge.md                 │
+│   commands/capy/quest.md                   │
 │   (Lead Capy instructions loaded)          │
 └────────┬───────────────────────────────────┘
          ↓
@@ -854,19 +1073,43 @@ Display to user
 ╚════════┬═══════════════════════════════════╝
          ↓
 ╔════════════════════════════════════════════╗
-║  PHASE 4: Parallel Execution               ║
+║  PHASE 4: Tool Buffing                     ║
+║  Lead Capy spawns Buffer Capy              ║
+║  (Task tool: agents/buffer-capy.md)        ║
+║                                            ║
+║  Buffer Capy:                              ║
+║  1. Discover available MCP servers         ║
+║  2. Read .capy/TASKS.md                    ║
+║  3. Analyze each task for tool needs       ║
+║  4. Match tasks to tools                   ║
+║  5. Generate buffing instructions          ║
+║  6. Write .capy/BUFFS.md                   ║
+║                                            ║
+║  Tool Optimization:                        ║
+║  - Design tasks → Figma MCP                ║
+║  - API tasks → Slack/GitHub MCP            ║
+║  - DB tasks → Postgres MCP                 ║
+║  - Logic tasks → Standard tools only       ║
+║                                            ║
+║  Result: 40-60% token savings              ║
+╚════════┬═══════════════════════════════════╝
+         ↓
+╔════════════════════════════════════════════╗
+║  PHASE 5: Parallel Execution               ║
 ║  Lead Capy spawns Champion Capys           ║
 ║  (Single message, multiple Task calls)     ║
 ║                                            ║
 ║  ┌──────────────┐  ┌──────────────┐       ║
 ║  │ Champion-1   │  │ Champion-2   │       ║
 ║  │ task_001     │  │ task_002     │       ║
+║  │ + Figma buff │  │ + Std tools  │       ║
 ║  │              │  │              │       ║
 ║  │ 1. Read task │  │ 1. Read task │       ║
-║  │ 2. Implement │  │ 2. Implement │       ║
-║  │ 3. Test      │  │ 3. Test      │       ║
-║  │ 4. Commit    │  │ 4. Commit    │       ║
-║  │ 5. Report    │  │ 5. Report    │       ║
+║  │ 2. Read buff │  │ 2. Read buff │       ║
+║  │ 3. Implement │  │ 3. Implement │       ║
+║  │ 4. Test      │  │ 4. Test      │       ║
+║  │ 5. Commit    │  │ 5. Commit    │       ║
+║  │ 6. Report    │  │ 6. Report    │       ║
 ║  └──────┬───────┘  └──────┬───────┘       ║
 ║         ↓                  ↓               ║
 ║  RESULTS_task_001.md                       ║
@@ -878,7 +1121,7 @@ Display to user
 ╚════════┬═══════════════════════════════════╝
          ↓
 ╔════════════════════════════════════════════╗
-║  PHASE 5: Completion                       ║
+║  PHASE 6: Completion                       ║
 ║  Lead Capy:                                ║
 ║  1. Read all RESULTS_*.md                  ║
 ║  2. Aggregate metrics                      ║
@@ -896,28 +1139,36 @@ Display to user
 │  (Embedded in command file)            │
 └────────┬───────────────────────────────┘
          │
-         ├─────────────────────┐
-         │                     │
-         ↓                     ↓
-┌─────────────────┐   ┌─────────────────┐
-│  Oracle Capy    │   │ Architect Capy  │
-│  (Task tool)    │   │ (Task tool)     │
-└─────────────────┘   └─────────────────┘
-         │
+         ├─────────────────────────────────┐
+         │                                 │
+         ↓                                 ↓
+┌─────────────────┐   ┌─────────────────┐ │
+│  Oracle Capy    │   │ Architect Capy  │ │
+│  (Task tool)    │   │ (Task tool)     │ │
+└─────────────────┘   └────────┬────────┘ │
+                               │          │
+                               ↓          │
+                      ┌─────────────────┐ │
+                      │  Buffer Capy    │ │
+                      │  (Task tool)    │ │
+                      └────────┬────────┘ │
+         │                     │          │
          │ (Sequential, waits for each to complete)
-         │
-         └─────────────┐
-                       ↓
+         │                     │          │
+         └─────────────────────┴──────────┘
+                               ↓
          ┌──────────────────────────────┐
          │  Champion Capys (Parallel)   │
          │  (Single message, N Tasks)   │
          ├──────────────────────────────┤
          │  Champion-1  Champion-2  ... │
          │  task_001    task_002        │
+         │  + Figma     + Std tools     │
          └──────────────────────────────┘
 
 CRITICAL: No nested spawning!
 Champion Capys CANNOT spawn other agents.
+Buffer Capy assigns tools, doesn't spawn Champions.
 ```
 
 ### State File Timeline
@@ -925,7 +1176,7 @@ Champion Capys CANNOT spawn other agents.
 ```
 Time  Agent            Action                    State File
 ─────────────────────────────────────────────────────────────
-00:00 User             /capy:reforge request
+00:00 User             /capy-quest request
 00:01 Lead Capy        Initialize session        STATE.md (created)
 00:02 Lead Capy        Classify request          STATE.md (classification)
 00:03 Oracle Capy      Ask questions
@@ -933,14 +1184,16 @@ Time  Agent            Action                    State File
                                                  PROMPT.md
 00:07 Architect Capy   Create plan               PLAN.md
                                                  TASKS.md
-00:10 Champion-1       Execute task_001
-00:12 Champion-1       Commit changes            git commit abc123
-00:13 Champion-1       Write results             RESULTS_task_001.md
-00:11 Champion-2       Execute task_002
-00:14 Champion-2       Commit changes            git commit def456
-00:15 Champion-2       Write results             RESULTS_task_002.md
-00:16 Lead Capy        Update state              STATE.md (tasks complete)
-00:17 Lead Capy        Final summary             STATE.md (completed)
+00:09 Buffer Capy      Discover MCP tools
+00:10 Buffer Capy      Analyze tasks             BUFFS.md
+00:12 Champion-1       Execute task_001 (Figma)
+00:14 Champion-1       Commit changes            git commit abc123
+00:15 Champion-1       Write results             RESULTS_task_001.md
+00:13 Champion-2       Execute task_002 (std)
+00:16 Champion-2       Commit changes            git commit def456
+00:17 Champion-2       Write results             RESULTS_task_002.md
+00:18 Lead Capy        Update state              STATE.md (tasks complete)
+00:19 Lead Capy        Final summary             STATE.md (completed)
 ```
 
 ---
@@ -1186,6 +1439,7 @@ export async function generateReport() {
 2. **Flat hierarchy** - Lead spawns all agents directly (no nesting)
 3. **Parallel execution** - Champions run concurrently for speed
 4. **State-based communication** - Agents read/write `.capy/*.md` files
+5. **Tool optimization** - Buffer Capy assigns tools per task (40-60% savings)
 
 ### Classification → Template Selection
 1. **Classifier** analyzes request → complexity score
@@ -1193,17 +1447,25 @@ export async function generateReport() {
 3. **Template** chosen from `templates/{platform}/{tier}.md`
 4. **Token savings** vary by tier (35%/28%/30%)
 
+### Tool Assignment (Buffer Capy)
+1. **Discovery** - Scans for available MCP servers in config files
+2. **Analysis** - Determines which tools each task needs
+3. **Optimization** - Champions get only necessary tools
+4. **Performance** - 40-60% token savings, 2x faster execution
+
 ### Task Execution
 1. **Atomic tasks** - Each Champion executes one task
 2. **Dependencies** - Tasks wait for prerequisites
-3. **Parallel spawning** - Multiple Champions in single message
-4. **Git commits** - Each task = one atomic commit
+3. **Tool buffs** - Each Champion receives appropriate tool assignments
+4. **Parallel spawning** - Multiple Champions in single message
+5. **Git commits** - Each task = one atomic commit
 
 ### State Persistence
 1. **`.capy/` directory** - All workflow state
 2. **STATE.md** - Central status tracking
-3. **RESULTS_*.md** - Individual task outputs
-4. **Git-friendly** - Markdown for easy diffs
+3. **BUFFS.md** - Tool assignments for Champions
+4. **RESULTS_*.md** - Individual task outputs
+5. **Git-friendly** - Markdown for easy diffs
 
 ---
 

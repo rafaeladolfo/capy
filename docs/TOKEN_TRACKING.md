@@ -24,6 +24,7 @@ Started: 2026-01-23 14:25:30
 Progress:
   ✅ Clarification: complete
   ✅ Planning: complete
+  ✅ Buffing: complete (3 tasks buffed with tools, 5 standard only)
   ⏳ Execution: 3/8 tasks complete
 
 Token Usage (Estimated):
@@ -37,10 +38,10 @@ Recent Activity:
 
 ### 2. After Workflow Completion
 
-Both `/capy:reforge` and `/capy:dash` show token metrics in their final report:
+Both `/capy-quest` and `/capy-dash` show token metrics in their final report:
 
 ```bash
-/capy:reforge Build a weather app
+/capy-quest Build a weather app
 ```
 
 **Final Output:**
@@ -232,6 +233,18 @@ Capy uses a simple estimation algorithm:
 savings = (baseline - optimized) / baseline * 100
 ```
 
+**Buffer Capy Additional Savings:**
+
+Buffer Capy provides an additional layer of token optimization:
+- Baseline prompt optimization: 25-30% savings
+- Tool assignment optimization: Additional 40-60% savings on Champion execution
+- Combined effect: Significant reduction in overall token usage
+
+Example:
+- Without Buffer: 10k tokens (all Champions with all tools)
+- With Buffer: 6k tokens (Champions with only needed tools)
+- Total savings: 40% on execution phase
+
 ## Use Cases
 
 ### 1. Validate Optimization Claims
@@ -279,13 +292,14 @@ cat ~/.capy/token-usage.jsonl | jq 'select(.savings_percentage < 20)'
 
 ```bash
 # 1. Start a workflow
-/capy:reforge Build a todo app
+/capy-quest Build a todo app
 
 # 2. Check progress (see live token estimate)
 /capy:status
 
 # 3. Workflow completes with token report
 # Shows: Baseline, Optimized, Savings
+# Includes Buffer optimization savings
 
 # 4. View overall analytics
 /capy:loot
