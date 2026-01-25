@@ -14,9 +14,16 @@ A multi-agent prompt optimization system that transforms natural language reques
 
 ## Overview
 
-Capy takes your natural language requests and transforms them through a multi-agent workflow to produce optimized, executable prompts. The system uses an adaptive 3-tier hybrid XML approach that balances clarity with token efficiency (25-30% savings).
+Capy is a dual-mode system for AI-powered development:
 
-### Core Workflow
+- **🔨 Reforge Mode** (`/capy-reforge`): Transform simple requests into elaborated XML meta-prompts
+- **🗡️ Quest Mode** (`/capy-quest`): Full multi-agent workflow that delivers working code
+
+Both modes use an adaptive 3-tier hybrid XML approach that balances clarity with token efficiency (25-30% savings). The Quest workflow orchestrates multiple AI agents (Lead, Oracle, Architect, Champions) to go from idea to implementation.
+
+### Core Workflow (`/capy-quest`)
+
+The diagram below shows the complete Quest workflow - from user request to working implementation:
 
 ```mermaid
 graph TD
