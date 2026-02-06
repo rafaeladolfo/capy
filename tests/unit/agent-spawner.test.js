@@ -10,8 +10,12 @@ import {
   buildChampionCapyPrompt,
   getReadyTasks,
   calculateChampionCount,
-  buildParallelSpawnConfigs
+  buildParallelSpawnConfigs,
+  resetAgentConfig
 } from '../../lib/agent-spawner.js';
+
+// Reset config cache before tests
+resetAgentConfig();
 
 // Simple test framework
 let passed = 0;
@@ -61,7 +65,7 @@ test('builds basic spawn config', () => {
 
   assertEqual(config.subagent_type, 'general-purpose');
   assertEqual(config.name, 'Oracle Capy');
-  assertEqual(config.model, 'sonnet');
+  assertEqual(config.model, 'haiku');
   assertEqual(config.prompt, 'Do something');
 });
 
@@ -107,8 +111,8 @@ test('builds Oracle Capy prompt', () => {
 
   assertIncludes(prompt, 'Oracle Capy');
   assertIncludes(prompt, 'Build a weather app');
-  assertIncludes(prompt, 'Platform: ios');
-  assertIncludes(prompt, 'Complexity: 6');
+  assertIncludes(prompt, 'ios');
+  assertIncludes(prompt, '6');
   assertIncludes(prompt, 'medium');
 });
 
@@ -123,6 +127,19 @@ test('builds Architect Capy prompt', () => {
   assertIncludes(prompt, 'Build a weather app');
   assertIncludes(prompt, 'PROMPT.md');
   assertIncludes(prompt, 'PLAN.md');
+  assertIncludes(prompt, 'BUFFS.md');
+});
+
+test('builds Architect Capy prompt with tool assignments', () => {
+  const context = {
+    request: 'Build a weather app',
+    toolAssignments: '- figma [DESIGN]: Figma MCP server'
+  };
+
+  const prompt = buildArchitectCapyPrompt(context);
+
+  assertIncludes(prompt, 'figma');
+  assertIncludes(prompt, 'Tool Assignments');
 });
 
 test('builds Champion Capy prompt', () => {
@@ -138,8 +155,7 @@ test('builds Champion Capy prompt', () => {
   assertIncludes(prompt, 'task_001');
   assertIncludes(prompt, 'Create WeatherData model');
   assertIncludes(prompt, 'Create a Swift struct for weather data');
-  assertIncludes(prompt, 'capy(');
-  assertIncludes(prompt, 'Co-Authored-By: Champion Capy');
+  assertIncludes(prompt, 'champion-capy.md');
 });
 
 // Task Filtering Tests

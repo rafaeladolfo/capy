@@ -1,7 +1,7 @@
 ---
 name: buff
 description: Analyze tasks and assign optimal MCP tools for Champions
-model: sonnet
+model: haiku
 tools:
   - Read
   - Write

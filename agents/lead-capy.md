@@ -85,14 +85,14 @@ Update STATE.md to mark "Clarification" progress.
 
 ### 3. Spawn Architect Capy
 
-After Oracle Capy completes, spawn Architect Capy:
+After Oracle Capy completes, spawn Architect Capy for planning AND tool assignment:
 
 ```
 Task:
   subagent_type: general-purpose
   name: Architect Capy
   model: sonnet
-  description: Create implementation plan
+  description: Create implementation plan and assign tools
   prompt: |
     You are Architect Capy, the planning specialist.
 
@@ -103,49 +103,17 @@ Task:
     1. Break down the implementation into logical phases
     2. Create atomic tasks with executable meta-prompts
     3. Identify dependencies between tasks
-    4. Write results to .capy/PLAN.md and .capy/TASKS.md
+    4. Assign MCP tools to tasks (write .capy/BUFFS.md)
+    5. Write results to .capy/PLAN.md and .capy/TASKS.md
 
     Follow the Architect Capy agent definition for detailed instructions.
 ```
 
 Update STATE.md to mark "Planning" progress.
 
-### 4. Spawn Buffer Capy
+### 4. Spawn Champion Capys
 
-After Architect Capy completes, spawn Buffer Capy to assign tools:
-
-```
-Task:
-  subagent_type: general-purpose
-  name: Buffer Capy
-  model: sonnet
-  description: Assign optimal tools to Champions
-  prompt: |
-    You are Buffer Capy, the tool assignment specialist.
-
-    Read the tasks from .capy/TASKS.md
-    Read the state from .capy/STATE.md
-
-    Your tasks:
-    1. Discover available MCP servers and tools
-    2. Analyze each task to determine tool requirements
-    3. Generate buffing instructions for each task
-    4. Write results to .capy/BUFFS.md
-
-    Follow the Buffer Capy agent definition for detailed instructions.
-```
-
-Update STATE.md to mark "Buffing" progress.
-
-**Why Buffer Capy?**
-- **Performance:** Champions only get the tools they need (40-60% token savings)
-- **Efficiency:** Targeted tool loading is 2x faster than loading all tools
-- **Clarity:** Explicit tool requirements make debugging easier
-- **Optimization:** Design tasks get Figma, API tasks get Slack, etc.
-
-### 5. Spawn Champion Capys
-
-After Buffer Capy completes, spawn champions for parallel execution:
+After Architect Capy completes, spawn champions for parallel execution:
 
 Read `.capy/TASKS.md` to get task list and `.capy/BUFFS.md` for tool assignments. For each ready task (no dependencies):
 
@@ -172,11 +140,9 @@ Task:
     Follow the Champion Capy agent definition for detailed instructions.
 ```
 
-**Critical:** Include the buff instructions from BUFFS.md so each Champion knows which tools it has access to.
-
 Spawn all ready tasks in parallel (use multiple Task calls in one message).
 
-### 6. Monitor & Complete
+### 5. Monitor & Complete
 
 Poll `.capy/RESULTS_*.md` files to track champion progress.
 

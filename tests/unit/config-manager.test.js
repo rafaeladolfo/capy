@@ -17,7 +17,7 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import os from 'os';
 
-const { DEFAULT_CONFIG, getUserConfigPath, getProjectConfigPath, deepMerge } = __testing__;
+const { DEFAULT_CONFIG, getUserConfigPath, getProjectConfigPath, deepMerge, AGENT_KEY_MAP, normalizeAgentKeys } = __testing__;
 
 let testCount = 0;
 let passCount = 0;
@@ -82,12 +82,12 @@ test('Default config has all required keys', () => {
 test('Default config has valid values', () => {
   const config = getDefaultConfig();
 
-  assertEquals(config.agents.chief.model, 'opus');
-  assertEquals(config.agents.talking.model, 'sonnet');
-  assertEquals(config.agents.planner.model, 'sonnet');
-  assertEquals(config.agents.minions.model, 'haiku');
+  assertEquals(config.agents['lead-capy'].model, 'opus');
+  assertEquals(config.agents['oracle-capy'].model, 'haiku');
+  assertEquals(config.agents['architect-capy'].model, 'sonnet');
+  assertEquals(config.agents['champion-capy'].model, 'haiku');
 
-  assertEquals(config.workflow.auto_commit, true);
+  assertEquals(config.workflow.auto_commit, false);
   assertEquals(config.workflow.preview_mode, 'smart');
   assertEquals(config.workflow.parallel_minions, 10);
 
@@ -145,7 +145,7 @@ test('Validate config accepts valid configuration', () => {
 test('Validate config rejects invalid model', () => {
   const config = {
     agents: {
-      chief: { model: 'invalid-model' }
+      'lead-capy': { model: 'invalid-model' }
     }
   };
 
@@ -304,16 +304,52 @@ test('Validate config accepts all valid models', () => {
   for (const model of models) {
     const config = {
       agents: {
-        chief: { model },
-        talking: { model },
-        planner: { model },
-        minions: { model }
+        'lead-capy': { model },
+        'oracle-capy': { model },
+        'architect-capy': { model },
+        'champion-capy': { model }
       }
     };
 
     const validation = validateConfig(config);
     assertTrue(validation.valid, `Model ${model} is valid`);
   }
+});
+
+// Test: Backward-compatible key normalization
+test('normalizeAgentKeys maps old keys to new keys', () => {
+  const oldConfig = {
+    agents: {
+      chief: { model: 'opus' },
+      talking: { model: 'sonnet' },
+      planner: { model: 'sonnet' },
+      minions: { model: 'haiku' }
+    }
+  };
+
+  const normalized = normalizeAgentKeys(oldConfig);
+
+  assertTrue(normalized.agents['lead-capy'] !== undefined, 'Has lead-capy');
+  assertTrue(normalized.agents['oracle-capy'] !== undefined, 'Has oracle-capy');
+  assertTrue(normalized.agents['architect-capy'] !== undefined, 'Has architect-capy');
+  assertTrue(normalized.agents['champion-capy'] !== undefined, 'Has champion-capy');
+  assertTrue(normalized.agents['chief'] === undefined, 'chief key removed');
+  assertEquals(normalized.agents['lead-capy'].model, 'opus');
+});
+
+// Test: normalizeAgentKeys preserves new keys
+test('normalizeAgentKeys preserves new keys', () => {
+  const newConfig = {
+    agents: {
+      'lead-capy': { model: 'opus' },
+      'oracle-capy': { model: 'haiku' }
+    }
+  };
+
+  const normalized = normalizeAgentKeys(newConfig);
+
+  assertEquals(normalized.agents['lead-capy'].model, 'opus');
+  assertEquals(normalized.agents['oracle-capy'].model, 'haiku');
 });
 
 // Test: getUserConfigPath returns correct path

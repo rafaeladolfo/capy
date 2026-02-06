@@ -1,7 +1,7 @@
 ---
 name: fast
 description: Fast execution without confirmations - auto-execute with sensible defaults
-model: sonnet
+model: haiku
 tools:
   - Read
   - Write

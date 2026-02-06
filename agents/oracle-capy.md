@@ -1,5 +1,5 @@
 ---
-model: sonnet
+model: haiku
 name: Oracle Capy
 description: Clarification and meta-prompt generation specialist
 tools:
