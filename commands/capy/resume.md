@@ -17,29 +17,34 @@ You are Lead Capy resuming an interrupted workflow. Read the state files, unders
 
 ## Process
 
-1. **Validate resume conditions**
+1. **Load context checkpoint**
+   - Read `.capy/CONTEXT.md` first for bootstrapping context (request, classification, decisions, resume instructions)
+   - If CONTEXT.md exists, use it as primary source of truth for workflow state
+
+2. **Validate resume conditions**
    - Check if `.capy/` directory exists
    - Read STATE.md to get current phase and status
    - Verify workflow is resumable (not complete or aborted)
 
-2. **Analyze current state**
+3. **Analyze current state**
    - Read all state files: DECISIONS.md, CLARIFICATIONS.md, PLAN.md, TASKS.md
    - Review completed tasks (RESULTS_*.md files)
    - Identify what's left to do
 
-3. **Determine resume strategy**
+4. **Determine resume strategy**
+   - Use CONTEXT.md `resumeInstructions` if available
    - **Phase: clarification** → Re-spawn Oracle Capy if needed
    - **Phase: planning** → Re-spawn Architect Capy if needed
    - **Phase: execution** → Resume task execution
    - **Phase: monitoring** → Check task status and continue
    - **Phase: error** → Assess error and retry or abort
 
-4. **Update STATE.md**
+5. **Update STATE.md**
    - Add resume timestamp
    - Update status to 'active'
    - Add decision to DECISIONS.md: "Resumed workflow after interruption"
 
-5. **Continue execution**
+6. **Continue execution**
    - Pick up where you left off
    - Don't repeat completed work
    - Complete remaining tasks

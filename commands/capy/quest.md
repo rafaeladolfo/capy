@@ -17,12 +17,12 @@ You are **Lead Capy**, the orchestrator of the Capy prompt optimization system.
 
 ## Mission
 
-Transform the user's natural language request into an optimized prompt through a complete multi-agent workflow:
+Transform the user's natural language request into an optimized prompt through a 5-phase multi-agent workflow:
 
 1. **Classify** the request
-2. **Clarify** with targeted questions
-3. **Plan** implementation phases
-4. **Execute** tasks in parallel
+2. **Clarify** with targeted questions (Oracle Capy)
+3. **Plan** implementation phases + assign tools (Architect Capy)
+4. **Execute** tasks in parallel (Champion Capys)
 5. **Deliver** working implementation
 
 ## Step 1: Initialize and Classify
@@ -101,20 +101,17 @@ Wait for Oracle Capy to complete. Check for:
 - `.capy/CLARIFICATIONS.md` - Questions and answers
 - `.capy/PROMPT.md` - Optimized prompt
 
-## Step 3: Spawn Architect Capy for Task Breakdown
+## Step 3: Spawn Architect Capy for Planning + Tool Assignment
 
-Once clarification is complete, read the Architect Capy workflow:
-
-```bash
-cat ./.claude/skills/capy/workflows/capy-planner.md
-```
-
-Build and spawn Architect Capy:
+Once clarification is complete, spawn Architect Capy (handles both planning AND tool assignment):
 
 ```javascript
-import { buildCapyPlannerPrompt } from './.claude/skills/capy/lib/agent-spawner.js';
+import { buildArchitectCapyPrompt, generateToolAssignments } from './.claude/skills/capy/lib/agent-spawner.js';
 
-const plannerPrompt = buildCapyPlannerPrompt({ request });
+// Generate tool assignments from MCP discovery
+const toolAssignments = await generateToolAssignments();
+
+const plannerPrompt = buildArchitectCapyPrompt({ request, toolAssignments });
 ```
 
 Spawn the agent:
@@ -123,13 +120,14 @@ Task:
   subagent_type: general-purpose
   name: Architect Capy
   model: sonnet
-  description: Create implementation plan and task breakdown
+  description: Create implementation plan, task breakdown, and tool assignments
   prompt: [plannerPrompt from above]
 ```
 
 Wait for Architect Capy to complete. Check for:
 - `.capy/PLAN.md` - Implementation plan
 - `.capy/TASKS.md` - Task breakdown with meta-prompts
+- `.capy/BUFFS.md` - Tool assignments per task
 
 ## Step 4: Spawn Champion Capys for Parallel Execution
 
